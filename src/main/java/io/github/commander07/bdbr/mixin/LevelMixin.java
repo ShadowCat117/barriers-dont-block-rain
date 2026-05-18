@@ -27,8 +27,7 @@ public abstract class LevelMixin {
             pos.set(i, y, j);
             BlockState state = level.getBlockState(pos);
 
-            if ((state.blocksMotion() || !state.getFluidState().isEmpty())
-                    && !(state.getBlock() instanceof BarrierBlock)) {
+            if ((!state.getFluidState().isEmpty()) && !(state.getBlock() instanceof BarrierBlock)) {
                 cir.setReturnValue(y + 1);
                 return;
             }
